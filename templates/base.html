@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProgressTrack</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><a class="brand" href="{{ url_for('dashboard') }}">ProgressTrack</a>
+{% if current_user %}<nav><a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('sales') }}">Sales</a><a href="{{ url_for('reports') }}">Reports</a><a href="{{ url_for('discussion') }}">Suggestions</a>{% if current_user.role == 'admin' %}<a href="{{ url_for('members') }}">Members</a>{% endif %}<a href="{{ url_for('logout') }}">Log out</a></nav>{% endif %}</header>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>ProgressTrack · SQLite prototype</footer></body></html>
